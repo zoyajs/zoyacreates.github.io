@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  YOUR PORTFOLIO SITE — index.html
+  ============================================================
+  This is ONE file. It contains three things:
+    1. The page content        (the HTML, down in <body>)
+    2. The styling/look         (the CSS, up in <style>)
+    3. Nothing else yet — JavaScript/interactivity comes in stage 4
+
+  HOW TO EDIT:
+    - Open this file in your browser (double-click it) to SEE it.
+    - Open it in a text editor (VS Code is free + recommended) to CHANGE it.
+    - Edit, save, refresh the browser. That's the whole loop.
+
+  SEARCH FOR  >>> EDIT  to find every spot meant for you to change.
+  ============================================================
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- This line makes the site work on phones. Leave it. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- >>> EDIT: this is the browser-tab title -->
+  <title> Zoya Jan Shariff — Socio-Biotechnological Educator</title>
+
+  <!-- Loads two fonts from Google. The <style> block below uses them. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========================================================
+       DESIGN TOKENS
+       These variables are your palette + spacing in ONE place.
+       Change a value here and it updates everywhere on the page.
+       This is the single most useful habit in CSS — learn it now.
+       ======================================================== */
+    :root {
+      --ink:    #1a2e28;   /* near-black green, for text */
+      --paper:  #f3f0e9;   /* warm off-white background */
+      --moss:   #3f6b56;   /* the living/biotech accent */
+      --clay:   #b5623a;   /* warm human accent, used sparingly */
+      --faded:  #6f7a73;   /* muted text for secondary lines */
+      --line:   #d9d3c6;   /* hairline divider color */
+
+      --measure: 38rem;    /* max text width, keeps lines readable */
+    }
+
+    /* A reset so the page looks the same across browsers */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* Respect people who turn off animations for accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.6;
+      /* Centers everything and gives breathing room on the sides */
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      padding: clamp(1.5rem, 5vw, 4rem);
+    }
+
+    /* The little label above the headline */
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--moss);
+      font-weight: 500;
+      margin-bottom: 2rem;
+    }
+    .eyebrow .dot {
+      /* a small living dot — the one bit of "biotech" decoration */
+      display: inline-block;
+      width: 7px; height: 7px;
+      background: var(--clay);
+      border-radius: 50%;
+      margin-right: 0.6em;
+      vertical-align: middle;
+    }
+
+    /* THE HERO: your research question is the headline.
+       This is the thesis of the whole site. */
+    .question {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(1.9rem, 5vw, 3.4rem);
+      line-height: 1.12;
+      max-width: 18ch;          /* keeps the big line from stretching too wide */
+      margin-bottom: 2rem;
+      text-wrap: balance;
+    }
+    /* The phrase you most want to land gets the accent + italic */
+    .question em {
+      font-style: italic;
+      color: var(--clay);
+    }
+
+    .intro {
+      max-width: var(--measure);
+      color: var(--faded);
+      font-size: 1.05rem;
+      margin-bottom: 3rem;
+    }
+    .intro strong { color: var(--ink); font-weight: 500; }
+
+    /* The six interests, shown as a quiet inline list, not bullets */
+    .threads {
+      max-width: var(--measure);
+      font-size: 0.9rem;
+      color: var(--faded);
+      border-top: 1px solid var(--line);
+      padding-top: 1.2rem;
+    }
+    .threads span { color: var(--moss); }
+
+    /* Pushes the footer to the bottom of the screen */
+    .spacer { flex: 1; }
+
+    footer {
+      font-size: 0.8rem;
+      color: var(--faded);
+      border-top: 1px solid var(--line);
+      padding-top: 1.2rem;
+    }
+    footer a { color: var(--ink); }
+
+    /* A gentle fade-in on load. Your first taste of motion. */
+    .reveal { opacity: 0; transform: translateY(8px); animation: rise 0.7s ease forwards; }
+    .reveal:nth-child(1) { animation-delay: 0.05s; }
+    .reveal:nth-child(2) { animation-delay: 0.20s; }
+    .reveal:nth-child(3) { animation-delay: 0.35s; }
+    .reveal:nth-child(4) { animation-delay: 0.50s; }
+    @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+
+<body>
+
+  <!-- >>> EDIT: your name / role label -->
+  <p class="eyebrow reveal"><span class="dot"></span>Zoya Jan Shariff · Socio-Biotechnological Educator</p>
+
+  <!-- >>> EDIT: THE RESEARCH QUESTION. This is the heart of the site.
+       Wrap the part you want emphasized in <em>...</em>. -->
+  <h1 class="question reveal">
+    How do we design sustainable and biological technologies that real
+    communities will actually <em>accept, understand, and use?</em>
+  </h1>
+
+  <!-- >>> EDIT: one or two sentences about what you do / explore -->
+  <p class="intro reveal">
+    I work at the seam where <strong>science meets culture</strong> —
+    studying how people actually adopt new technology, and building, writing,
+    and teaching to close the gap between what works in a lab and what works
+    in a community.
+  </p>
+
+  <!-- >>> EDIT: your six interests. Edit the words, keep the format. -->
+  <p class="threads reveal">
+    Threads I pull on:
+    <span>sustainable engineering</span> · <span>biotechnology</span> ·
+    <span>anthropology</span> · <span>creative expression</span> ·
+    <span>human service</span> · <span>education</span>
+  </p>
+
+  <div class="spacer"></div>
+
+  <!-- >>> EDIT: when you have other links (writing, GitHub) add them here -->
+  <footer>
+    More coming soon — writing, projects, and experiments.
+    <!-- example: &middot; <a href="#">Writing</a> &middot; <a href="#">GitHub</a> -->
+  </footer>
+
+</body>
+</html>
